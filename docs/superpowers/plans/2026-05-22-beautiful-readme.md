@@ -70,13 +70,13 @@ Create `package.json` with:
   "dependencies": {
     "@lottiefiles/dotlottie-web": "^0.74.0",
     "@napi-rs/canvas": "^1.0.0",
-    "commander": "^14.0.3",
+    "commander": "^13.1.0",
     "gif-encoder": "^0.7.2"
   },
   "devDependencies": {
-    "@types/node": "^25.9.1",
-    "typescript": "^6.0.3",
-    "vitest": "^4.1.7"
+    "@types/node": "^22.19.19",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
   }
 }
 ```
