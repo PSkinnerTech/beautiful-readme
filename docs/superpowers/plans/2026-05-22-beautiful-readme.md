@@ -76,7 +76,7 @@ Create `package.json` with:
   "devDependencies": {
     "@types/node": "^22.19.19",
     "typescript": "^5.9.3",
-    "vitest": "^3.2.4"
+    "vitest": "^2.1.9"
   }
 }
 ```
