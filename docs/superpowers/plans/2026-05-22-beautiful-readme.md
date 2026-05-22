@@ -169,7 +169,7 @@ git commit -m "chore: scaffold TypeScript CLI package"
 - Create: `tests/readme-reader.test.ts`
 - Modify: `src/index.ts`
 
-- [ ] **Step 1: Add README fixtures**
+- [x] **Step 1: Add README fixtures**
 
 Create `tests/fixtures/basic-readme.md` with:
 
@@ -191,7 +191,7 @@ Create animated hero assets without a markdown title.
 This fixture exercises the fallback title path.
 ```
 
-- [ ] **Step 2: Write failing README reader tests**
+- [x] **Step 2: Write failing README reader tests**
 
 Create `tests/readme-reader.test.ts` with:
 
@@ -244,7 +244,7 @@ describe("readReadmeContext", () => {
 });
 ```
 
-- [ ] **Step 3: Run tests to verify failure**
+- [x] **Step 3: Run tests to verify failure**
 
 Run:
 
@@ -254,7 +254,7 @@ npm test -- tests/readme-reader.test.ts
 
 Expected: FAIL because `src/readme-reader.ts` does not exist.
 
-- [ ] **Step 4: Define shared types**
+- [x] **Step 4: Define shared types**
 
 Create `src/types.ts` with:
 
@@ -300,7 +300,7 @@ export interface MotionBrief {
 }
 ```
 
-- [ ] **Step 5: Implement README reader**
+- [x] **Step 5: Implement README reader**
 
 Create `src/readme-reader.ts` with:
 
@@ -347,7 +347,7 @@ export async function readReadmeContext(options: ReadmeReaderOptions): Promise<R
 }
 ```
 
-- [ ] **Step 6: Export README reader**
+- [x] **Step 6: Export README reader**
 
 Replace `src/index.ts` with:
 
@@ -356,7 +356,7 @@ export * from "./types.js";
 export * from "./readme-reader.js";
 ```
 
-- [ ] **Step 7: Run README reader tests**
+- [x] **Step 7: Run README reader tests**
 
 Run:
 
@@ -366,7 +366,7 @@ npm test -- tests/readme-reader.test.ts
 
 Expected: PASS.
 
-- [ ] **Step 8: Commit README reader**
+- [x] **Step 8: Commit README reader**
 
 Run:
 
