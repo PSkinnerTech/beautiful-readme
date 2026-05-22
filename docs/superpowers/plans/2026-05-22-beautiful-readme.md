@@ -45,7 +45,7 @@
 - Create: `vitest.config.ts`
 - Create: `src/index.ts`
 
-- [ ] **Step 1: Create package manifest**
+- [x] **Step 1: Create package manifest**
 
 Create `package.json` with:
 
@@ -81,7 +81,7 @@ Create `package.json` with:
 }
 ```
 
-- [ ] **Step 2: Install dependencies**
+- [x] **Step 2: Install dependencies**
 
 Run:
 
@@ -91,7 +91,7 @@ npm install
 
 Expected: `package-lock.json` is created and npm exits with code `0`.
 
-- [ ] **Step 3: Create TypeScript config**
+- [x] **Step 3: Create TypeScript config**
 
 Create `tsconfig.json` with:
 
@@ -114,7 +114,7 @@ Create `tsconfig.json` with:
 }
 ```
 
-- [ ] **Step 4: Create Vitest config**
+- [x] **Step 4: Create Vitest config**
 
 Create `vitest.config.ts` with:
 
@@ -131,7 +131,7 @@ export default defineConfig({
 });
 ```
 
-- [ ] **Step 5: Create initial public export**
+- [x] **Step 5: Create initial public export**
 
 Create `src/index.ts` with:
 
@@ -139,7 +139,7 @@ Create `src/index.ts` with:
 export const packageName = "beautiful-readme";
 ```
 
-- [ ] **Step 6: Verify build and tests**
+- [x] **Step 6: Verify build and tests**
 
 Run:
 
@@ -150,7 +150,7 @@ npm test
 
 Expected: TypeScript passes and Vitest reports no test files or zero failing tests.
 
-- [ ] **Step 7: Commit scaffold**
+- [x] **Step 7: Commit scaffold**
 
 Run:
 
