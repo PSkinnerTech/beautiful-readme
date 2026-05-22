@@ -385,7 +385,7 @@ git commit -m "feat: read README context"
 - Create: `tests/lottie-prompt-builder.test.ts`
 - Modify: `src/index.ts`
 
-- [ ] **Step 1: Write failing brief tests**
+- [x] **Step 1: Write failing brief tests**
 
 Create `tests/brief-builder.test.ts` with:
 
@@ -429,7 +429,7 @@ describe("buildMotionBrief", () => {
 });
 ```
 
-- [ ] **Step 2: Write failing prompt tests**
+- [x] **Step 2: Write failing prompt tests**
 
 Create `tests/lottie-prompt-builder.test.ts` with:
 
@@ -462,7 +462,7 @@ describe("buildLottieCreatorPrompt", () => {
 });
 ```
 
-- [ ] **Step 3: Run tests to verify failure**
+- [x] **Step 3: Run tests to verify failure**
 
 Run:
 
@@ -472,7 +472,7 @@ npm test -- tests/brief-builder.test.ts tests/lottie-prompt-builder.test.ts
 
 Expected: FAIL because `brief-builder.ts` and `lottie-prompt-builder.ts` do not exist.
 
-- [ ] **Step 4: Add constants**
+- [x] **Step 4: Add constants**
 
 Create `src/constants.ts` with:
 
@@ -490,7 +490,7 @@ export const defaultHeight = 630;
 export const defaultDurationSeconds = 5;
 ```
 
-- [ ] **Step 5: Implement brief builder**
+- [x] **Step 5: Implement brief builder**
 
 Create `src/brief-builder.ts` with:
 
@@ -552,7 +552,7 @@ export function buildMotionBrief(options: BuildMotionBriefOptions): MotionBrief 
 }
 ```
 
-- [ ] **Step 6: Implement Lottie prompt builder**
+- [x] **Step 6: Implement Lottie prompt builder**
 
 Create `src/lottie-prompt-builder.ts` with:
 
@@ -589,7 +589,7 @@ export function buildLottieCreatorPrompt(brief: MotionBrief): string {
 }
 ```
 
-- [ ] **Step 7: Export builders**
+- [x] **Step 7: Export builders**
 
 Replace `src/index.ts` with:
 
@@ -601,7 +601,7 @@ export * from "./brief-builder.js";
 export * from "./lottie-prompt-builder.js";
 ```
 
-- [ ] **Step 8: Run generation tests**
+- [x] **Step 8: Run generation tests**
 
 Run:
 
@@ -612,7 +612,7 @@ npm run typecheck
 
 Expected: PASS.
 
-- [ ] **Step 9: Commit brief and prompt generation**
+- [x] **Step 9: Commit brief and prompt generation**
 
 Run:
 

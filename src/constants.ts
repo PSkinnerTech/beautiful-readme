@@ -1,0 +1,11 @@
+export const outputDir = ".github/readme";
+export const briefPath = ".github/readme/brief.json";
+export const promptPath = ".github/readme/lottie-creator-prompt.md";
+export const defaultSourcePath = ".github/readme/hero.json";
+export const defaultGifPath = ".github/readme/hero.gif";
+export const defaultPosterPath = ".github/readme/poster.png";
+export const readmeStartMarker = "<!-- beautiful-readme:start -->";
+export const readmeEndMarker = "<!-- beautiful-readme:end -->";
+export const defaultWidth = 1200;
+export const defaultHeight = 630;
+export const defaultDurationSeconds = 5;
