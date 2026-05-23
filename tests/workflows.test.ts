@@ -1,6 +1,6 @@
-import { copyFile, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { isAbsolute, join, relative } from "node:path";
 import { describe, expect, it } from "vitest";
 import { briefProject, createProject, finalizeProject } from "../src/workflows.js";
 
@@ -29,6 +29,23 @@ describe("briefProject", () => {
     expect(await readFile(result.briefPath, "utf8")).toContain("Beautiful README");
     expect(await readFile(result.promptPath, "utf8")).toContain("Expected export path");
   });
+
+  it("returns absolute paths when cwd is relative", async () => {
+    const absoluteCwd = await makeProject();
+    const relativeCwd = relative(process.cwd(), absoluteCwd);
+
+    const result = await briefProject({
+      cwd: relativeCwd,
+      designPrompt: "sleek dark-mode animation with terminal energy"
+    });
+
+    expect(isAbsolute(result.briefPath)).toBe(true);
+    expect(isAbsolute(result.promptPath)).toBe(true);
+    expect(result.briefPath).toBe(join(absoluteCwd, ".github/readme/brief.json"));
+    expect(result.promptPath).toBe(join(absoluteCwd, ".github/readme/lottie-creator-prompt.md"));
+
+    await rm(absoluteCwd, { recursive: true, force: true });
+  });
 });
 
 describe("createProject", () => {
@@ -41,6 +58,8 @@ describe("createProject", () => {
     });
 
     expect(result.nextStep).toBe("lottie_creator_mcp");
+    expect(result.briefPath).toBe(".github/readme/brief.json");
+    expect(result.promptPath).toBe(".github/readme/lottie-creator-prompt.md");
     expect(result.expectedExportPath).toBe(".github/readme/hero.json");
   });
 });

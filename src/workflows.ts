@@ -46,12 +46,13 @@ export interface FinalizeProjectResult {
 }
 
 export async function briefProject(options: BriefProjectOptions): Promise<BriefProjectResult> {
-  const readme = await readReadmeContext({ cwd: options.cwd });
+  const cwd = resolve(options.cwd);
+  const readme = await readReadmeContext({ cwd });
   const brief = buildMotionBrief({ readme, designPrompt: options.designPrompt });
   const prompt = buildLottieCreatorPrompt(brief);
-  const absoluteOutputDir = join(options.cwd, outputDir);
-  const absoluteBriefPath = join(options.cwd, briefPath);
-  const absolutePromptPath = join(options.cwd, promptPath);
+  const absoluteOutputDir = join(cwd, outputDir);
+  const absoluteBriefPath = join(cwd, briefPath);
+  const absolutePromptPath = join(cwd, promptPath);
 
   await mkdir(absoluteOutputDir, { recursive: true });
   await writeFile(absoluteBriefPath, `${JSON.stringify(brief, null, 2)}\n`);
@@ -64,7 +65,8 @@ export async function briefProject(options: BriefProjectOptions): Promise<BriefP
 }
 
 export async function createProject(options: BriefProjectOptions): Promise<AgentHandoffPayload> {
-  await briefProject(options);
+  const cwd = resolve(options.cwd);
+  await briefProject({ cwd, designPrompt: options.designPrompt });
 
   return {
     nextStep: "lottie_creator_mcp",
@@ -77,10 +79,11 @@ export async function createProject(options: BriefProjectOptions): Promise<Agent
 export async function finalizeProject(
   options: FinalizeProjectOptions
 ): Promise<FinalizeProjectResult> {
-  const sourcePath = resolve(options.cwd, options.sourcePath);
-  const gifPath = join(options.cwd, defaultGifPath);
-  const posterPath = join(options.cwd, defaultPosterPath);
-  const readme = await readReadmeContext({ cwd: options.cwd });
+  const cwd = resolve(options.cwd);
+  const sourcePath = resolve(cwd, options.sourcePath);
+  const gifPath = join(cwd, defaultGifPath);
+  const posterPath = join(cwd, defaultPosterPath);
+  const readme = await readReadmeContext({ cwd });
 
   await renderReadmeAssets({
     sourcePath,
