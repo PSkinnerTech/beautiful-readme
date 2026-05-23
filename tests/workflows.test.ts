@@ -1,0 +1,79 @@
+import { copyFile, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { describe, expect, it } from "vitest";
+import { briefProject, createProject, finalizeProject } from "../src/workflows.js";
+
+const fixturesDir = new URL("./fixtures/", import.meta.url);
+
+async function makeProject(): Promise<string> {
+  const cwd = await mkdtemp(join(tmpdir(), "beautiful-readme-workflow-"));
+  await writeFile(
+    join(cwd, "README.md"),
+    "# Beautiful README\n\nCreate animated hero assets for GitHub README files."
+  );
+  return cwd;
+}
+
+describe("briefProject", () => {
+  it("writes brief and Lottie Creator prompt", async () => {
+    const cwd = await makeProject();
+
+    const result = await briefProject({
+      cwd,
+      designPrompt: "sleek dark-mode animation with terminal energy"
+    });
+
+    expect(result.briefPath).toBe(join(cwd, ".github/readme/brief.json"));
+    expect(result.promptPath).toBe(join(cwd, ".github/readme/lottie-creator-prompt.md"));
+    expect(await readFile(result.briefPath, "utf8")).toContain("Beautiful README");
+    expect(await readFile(result.promptPath, "utf8")).toContain("Expected export path");
+  });
+});
+
+describe("createProject", () => {
+  it("returns an agent handoff payload", async () => {
+    const cwd = await makeProject();
+
+    const result = await createProject({
+      cwd,
+      designPrompt: "sleek dark-mode animation with terminal energy"
+    });
+
+    expect(result.nextStep).toBe("lottie_creator_mcp");
+    expect(result.expectedExportPath).toBe(".github/readme/hero.json");
+  });
+});
+
+describe("finalizeProject", () => {
+  it("does not patch README when rendering fails", async () => {
+    const cwd = await makeProject();
+    const before = await readFile(join(cwd, "README.md"), "utf8");
+
+    await expect(
+      finalizeProject({
+        cwd,
+        sourcePath: join(cwd, ".github/readme/missing.json")
+      })
+    ).rejects.toThrow("The Lottie export is missing");
+
+    expect(await readFile(join(cwd, "README.md"), "utf8")).toBe(before);
+  });
+
+  it("renders assets and patches README after successful render", async () => {
+    const cwd = await makeProject();
+    const source = join(cwd, ".github/readme/hero.json");
+    await import("node:fs/promises").then(({ mkdir }) =>
+      mkdir(join(cwd, ".github/readme"), { recursive: true })
+    );
+    await copyFile(new URL("sample-lottie.json", fixturesDir), source);
+
+    const result = await finalizeProject({ cwd, sourcePath: source });
+    const readme = await readFile(join(cwd, "README.md"), "utf8");
+
+    expect(result.gifPath).toBe(join(cwd, ".github/readme/hero.gif"));
+    expect(result.posterPath).toBe(join(cwd, ".github/readme/poster.png"));
+    expect(readme).toContain("<!-- beautiful-readme:start -->");
+    expect(readme).toContain('<img src=".github/readme/hero.gif"');
+  });
+});

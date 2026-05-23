@@ -1091,7 +1091,7 @@ git commit -m "feat: render README animation assets"
 - Modify: `src/index.ts`
 - Modify: `package.json`
 
-- [ ] **Step 1: Write failing workflow tests**
+- [x] **Step 1: Write failing workflow tests**
 
 Create `tests/workflows.test.ts` with:
 
@@ -1177,7 +1177,7 @@ describe("finalizeProject", () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify failure**
+- [x] **Step 2: Run tests to verify failure**
 
 Run:
 
@@ -1187,7 +1187,7 @@ npm test -- tests/workflows.test.ts
 
 Expected: FAIL because `workflows.ts` does not exist.
 
-- [ ] **Step 3: Implement workflows**
+- [x] **Step 3: Implement workflows**
 
 Create `src/workflows.ts` with:
 
@@ -1297,7 +1297,7 @@ export async function finalizeProject(
 }
 ```
 
-- [ ] **Step 4: Implement CLI command wiring**
+- [x] **Step 4: Implement CLI command wiring**
 
 Create `src/cli.ts` with:
 
@@ -1354,7 +1354,7 @@ program.parseAsync(process.argv).catch((error: unknown) => {
 });
 ```
 
-- [ ] **Step 5: Export workflows**
+- [x] **Step 5: Export workflows**
 
 Replace `src/index.ts` with:
 
@@ -1369,7 +1369,7 @@ export * from "./renderer.js";
 export * from "./workflows.js";
 ```
 
-- [ ] **Step 6: Add package files entry**
+- [x] **Step 6: Add package files entry**
 
 Modify `package.json` to include:
 
@@ -1382,7 +1382,7 @@ Modify `package.json` to include:
 
 Place it after `"bin"` and before `"scripts"`.
 
-- [ ] **Step 7: Run workflow tests**
+- [x] **Step 7: Run workflow tests**
 
 Run:
 
@@ -1394,7 +1394,7 @@ npm run build
 
 Expected: PASS and `dist/cli.js` is produced.
 
-- [ ] **Step 8: Commit workflows and CLI**
+- [x] **Step 8: Commit workflows and CLI**
 
 Run:
 
