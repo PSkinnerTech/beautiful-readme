@@ -27,7 +27,7 @@
 - Modify: `.github/readme/lottie-creator-prompt.md`
 - Modify: `docs/superpowers/plans/2026-05-23-readme-alchemy-showcase.md`
 
-- [ ] **Step 1: Verify baseline state**
+- [x] **Step 1: Verify baseline state**
 
 Run:
 
@@ -37,7 +37,7 @@ git status --short
 
 Expected: no tracked source or asset changes except ignored `.superpowers/` files.
 
-- [ ] **Step 2: Build the current CLI**
+- [x] **Step 2: Build the current CLI**
 
 Run:
 
@@ -47,7 +47,7 @@ npm run build
 
 Expected: PASS and `dist/cli.js` exists.
 
-- [ ] **Step 3: Generate the README Alchemy brief**
+- [x] **Step 3: Generate the README Alchemy brief**
 
 Run:
 
@@ -63,7 +63,7 @@ Wrote /Users/SuperBuilder/Downloads/Beautiful-README/.github/readme/lottie-creat
 beautiful-readme finalize .github/readme/hero.json
 ```
 
-- [ ] **Step 4: Verify generated brief content**
+- [x] **Step 4: Verify generated brief content**
 
 Run:
 
@@ -81,7 +81,7 @@ Create a premium GitHub README hero animation called README Alchemy.
 
 The summary must describe the project, not the existing `<img>` hero block.
 
-- [ ] **Step 5: Strengthen the MCP prompt**
+- [x] **Step 5: Strengthen the MCP prompt**
 
 Open `.github/readme/lottie-creator-prompt.md` and replace its contents with this complete prompt:
 
@@ -122,7 +122,7 @@ Composition guidance:
 Export Lottie JSON to .github/readme/hero.json.
 ```
 
-- [ ] **Step 6: Commit the brief and prompt**
+- [x] **Step 6: Commit the brief and prompt**
 
 Run:
 

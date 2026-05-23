@@ -4,7 +4,7 @@
     "summary": "Create high-quality animated hero assets for GitHub README files with a simple CLI and Lottie Creator MCP.",
     "audience": "GitHub visitors and project maintainers"
   },
-  "designPrompt": "sleek dark-mode animation with terminal energy",
+  "designPrompt": "Create a premium GitHub README hero animation called README Alchemy. Show README markdown lines and a design prompt flowing into an elegant motion brief, then resolving into a beautiful animated GitHub README preview. Use a refined developer-tool aesthetic: deep ink background, crisp glassy panels, teal and cyan light, subtle violet accents, smooth orbital motion, polished easing, and no tiny unreadable text. Make it feel like a professional AI design tool, not a generic tech diagram.",
   "animation": {
     "width": 1200,
     "height": 630,
