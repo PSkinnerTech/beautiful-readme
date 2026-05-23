@@ -1616,13 +1616,15 @@ export async function createProject(options: CreateProjectOptions): Promise<Crea
     report
   });
 
-  if (!report.summary.passed && options.force !== true) {
+  if (!report.summary.passed) {
     throw new Error("The generated README animation failed hard quality gates");
   }
 
   const currentReadme = await readFile(readme.path, "utf8");
-  const patchedReadme = patchReadmeContent(currentReadme, defaultGifPath);
-  await writeFile(readme.path, `${patchedReadme}\n`);
+  if (options.review !== true) {
+    const patchedReadme = patchReadmeContent(currentReadme, defaultGifPath);
+    await writeFile(readme.path, `${patchedReadme}\n`);
+  }
 
   return {
     mode: "autopilot",
@@ -1684,13 +1686,13 @@ program
   .command("create")
   .description("Create README-safe animation assets with the autopilot route.")
   .requiredOption("--prompt <prompt>", "design prompt for the README animation")
-  .option("--route <route>", "generation route: auto, recipe, creator, or ai-video", "auto")
-  .option("--review", "write review artifacts without changing the route behavior")
-  .option("--force", "patch README even when soft quality gates fail")
+  .option("--route <route>", "generation route: auto, recipe, or creator", "auto")
+  .option("--review", "write review artifacts without patching README.md")
+  .option("--force", "reserved for future soft-gate overrides")
   .action(
     async (options: {
       prompt: string;
-      route: "auto" | "recipe" | "creator" | "ai-video";
+      route: "auto" | "recipe" | "creator";
       review?: boolean;
       force?: boolean;
     }) => {
@@ -1783,7 +1785,7 @@ Run:
 npm test
 ```
 
-Result: PASS, 11 test files and 57 tests.
+Result: PASS, 11 test files and 58 tests.
 
 - [x] **Step 3: Run typecheck**
 

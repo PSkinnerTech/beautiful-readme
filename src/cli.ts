@@ -30,12 +30,12 @@ program
   .description("Create README-safe animation assets with the autopilot route.")
   .requiredOption("--prompt <prompt>", "design prompt for the README animation")
   .addOption(
-    new Option("--route <route>", "generation route: auto, recipe, creator, or ai-video")
-      .choices(["auto", "recipe", "creator", "ai-video"])
+    new Option("--route <route>", "generation route: auto, recipe, or creator")
+      .choices(["auto", "recipe", "creator"])
       .default("auto")
   )
-  .option("--review", "write review artifacts without changing the route behavior")
-  .option("--force", "patch README even when hard quality gates fail")
+  .option("--review", "write review artifacts without patching README.md")
+  .option("--force", "reserved for future soft-gate overrides")
   .action(
     async (options: {
       prompt: string;
@@ -62,7 +62,7 @@ program
       console.log(`Wrote ${result.posterPath}`);
       console.log(`Wrote ${result.qualityReportPath}`);
       console.log(`Wrote ${result.contactSheetPath}`);
-      console.log(`Updated ${result.readmePath}`);
+      console.log(options.review ? `Reviewed ${result.readmePath}` : `Updated ${result.readmePath}`);
     }
   );
 

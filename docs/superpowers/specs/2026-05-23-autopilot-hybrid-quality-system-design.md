@@ -53,7 +53,7 @@ Pure AI video generation should not be the default. It can look excellent, but i
 - Do not promise perfect brand design from arbitrary README text.
 - Do not ship a marketplace-scale template library in the first version.
 - Do not embed live Lottie players in GitHub markdown.
-- Do not patch README output when quality gates fail unless the user explicitly forces it.
+- Do not patch README output when hard quality gates fail.
 
 ## User Experience
 
@@ -288,7 +288,7 @@ Recommended first policy:
 4. If one passes hard gates but fails soft gates, adjust style tokens and timing once.
 5. If a configured premium route is likely to help, reroute.
 6. Select the highest-scoring passing artifact.
-7. Patch `README.md` only after pass or explicit `--force`.
+7. Patch `README.md` only after hard gates pass.
 
 The quality report should explain why the winner was chosen.
 

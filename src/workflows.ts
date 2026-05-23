@@ -35,7 +35,6 @@ export interface BriefProjectOptions {
 export interface CreateProjectOptions extends BriefProjectOptions {
   route?: RequestedGenerationRoute;
   maxGifBytes?: number;
-  // Review artifacts are always written; this flag is reserved for CLI/API symmetry.
   review?: boolean;
   force?: boolean;
 }
@@ -126,8 +125,7 @@ export async function createProject(options: CreateProjectOptions): Promise<Crea
   });
   const route = selectGenerationRoute({
     requestedRoute,
-    creativeBrief,
-    capabilities: requestedRoute === "ai-video" ? { aiVideo: true } : undefined
+    creativeBrief
   });
 
   if (route.resolvedRoute === "creator") {
@@ -186,13 +184,15 @@ export async function createProject(options: CreateProjectOptions): Promise<Crea
     report
   });
 
-  if (!report.summary.passed && options.force !== true) {
+  if (!report.summary.passed) {
     throw new Error("The generated README animation failed hard quality gates");
   }
 
   const currentReadme = await readFile(readme.path, "utf8");
-  const patchedReadme = patchReadmeContent(currentReadme, defaultGifPath);
-  await writeFile(readme.path, `${patchedReadme}\n`);
+  if (options.review !== true) {
+    const patchedReadme = patchReadmeContent(currentReadme, defaultGifPath);
+    await writeFile(readme.path, `${patchedReadme}\n`);
+  }
 
   return {
     mode: "autopilot",

@@ -142,14 +142,38 @@ describe("createProject", () => {
     expect(await readFile(join(cwd, "README.md"), "utf8")).toBe(before);
   });
 
-  it("patches README with force when generated assets fail hard quality gates", async () => {
+  it("does not patch README with force when generated assets fail hard quality gates", async () => {
     const cwd = await makeProject();
+    const before = await readFile(join(cwd, "README.md"), "utf8");
+
+    await expect(
+      createProject({
+        cwd,
+        designPrompt: "premium terminal craft",
+        force: true,
+        maxGifBytes: 1
+      })
+    ).rejects.toThrow("The generated README animation failed hard quality gates");
+
+    expect(await readFile(join(cwd, "README.md"), "utf8")).toBe(before);
+
+    const report = JSON.parse(
+      await readFile(join(cwd, ".github/readme/quality-report.json"), "utf8")
+    ) as {
+      summary: { passed: boolean; hardFailures: number };
+    };
+    expect(report.summary.passed).toBe(false);
+    expect(report.summary.hardFailures).toBeGreaterThan(0);
+  });
+
+  it("writes review artifacts without patching README in review mode", async () => {
+    const cwd = await makeProject();
+    const before = await readFile(join(cwd, "README.md"), "utf8");
 
     const result = await createProject({
       cwd,
       designPrompt: "premium terminal craft",
-      force: true,
-      maxGifBytes: 1
+      review: true
     });
 
     expect(result.mode).toBe("autopilot");
@@ -158,15 +182,9 @@ describe("createProject", () => {
       throw new Error("Expected autopilot result");
     }
 
-    const readme = await readFile(join(cwd, "README.md"), "utf8");
-    expect(readme).toContain("<!-- beautiful-readme:start -->");
-    expect(readme).toContain('<img src=".github/readme/hero.gif"');
-
-    const report = JSON.parse(await readFile(result.qualityReportPath, "utf8")) as {
-      summary: { passed: boolean; hardFailures: number };
-    };
-    expect(report.summary.passed).toBe(false);
-    expect(report.summary.hardFailures).toBeGreaterThan(0);
+    expect(await readFile(join(cwd, "README.md"), "utf8")).toBe(before);
+    await expect(readFile(result.qualityReportPath)).resolves.toBeTruthy();
+    await expect(readFile(result.contactSheetPath)).resolves.toBeTruthy();
   });
 });
 
