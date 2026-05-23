@@ -628,7 +628,7 @@ git commit -m "feat: generate motion brief and MCP prompt"
 - Create: `tests/readme-patcher.test.ts`
 - Modify: `src/index.ts`
 
-- [ ] **Step 1: Write failing README patcher tests**
+- [x] **Step 1: Write failing README patcher tests**
 
 Create `tests/readme-patcher.test.ts` with:
 
@@ -702,7 +702,7 @@ describe("patchReadmeContent", () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify failure**
+- [x] **Step 2: Run tests to verify failure**
 
 Run:
 
@@ -712,7 +712,7 @@ npm test -- tests/readme-patcher.test.ts
 
 Expected: FAIL because `readme-patcher.ts` does not exist.
 
-- [ ] **Step 3: Implement README patcher**
+- [x] **Step 3: Implement README patcher**
 
 Create `src/readme-patcher.ts` with:
 
@@ -757,7 +757,7 @@ export function patchReadmeContent(content: string, gifPath: string): string {
 }
 ```
 
-- [ ] **Step 4: Export README patcher**
+- [x] **Step 4: Export README patcher**
 
 Replace `src/index.ts` with:
 
@@ -770,7 +770,7 @@ export * from "./lottie-prompt-builder.js";
 export * from "./readme-patcher.js";
 ```
 
-- [ ] **Step 5: Run patcher tests**
+- [x] **Step 5: Run patcher tests**
 
 Run:
 
@@ -781,7 +781,7 @@ npm run typecheck
 
 Expected: PASS.
 
-- [ ] **Step 6: Commit README patcher**
+- [x] **Step 6: Commit README patcher**
 
 Run:
 
