@@ -1550,7 +1550,7 @@ git commit -m "docs: document Beautiful README CLI"
 **Files:**
 - Modify: `docs/superpowers/plans/2026-05-22-beautiful-readme.md`
 
-- [ ] **Step 1: Verify git state**
+- [x] **Step 1: Verify git state**
 
 Run:
 
@@ -1560,7 +1560,7 @@ git status --short
 
 Expected: no uncommitted source, test, or documentation changes except checked boxes in this plan file.
 
-- [ ] **Step 2: Run final commands**
+- [x] **Step 2: Run final commands**
 
 Run:
 
@@ -1572,7 +1572,7 @@ npm run build
 
 Expected: all commands pass.
 
-- [ ] **Step 3: Inspect CLI help**
+- [x] **Step 3: Inspect CLI help**
 
 Run:
 
@@ -1585,7 +1585,7 @@ node dist/cli.js finalize --help
 
 Expected: each command prints help and exits successfully.
 
-- [ ] **Step 4: Commit completed plan checklist**
+- [x] **Step 4: Commit completed plan checklist**
 
 Run:
 
