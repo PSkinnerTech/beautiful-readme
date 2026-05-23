@@ -798,7 +798,7 @@ git commit -m "feat: patch README hero block"
 - Create: `tests/renderer.test.ts`
 - Modify: `src/index.ts`
 
-- [ ] **Step 1: Add known-good Lottie fixture**
+- [x] **Step 1: Add known-good Lottie fixture**
 
 Create `tests/fixtures/sample-lottie.json` with:
 
@@ -856,7 +856,7 @@ Create `tests/fixtures/sample-lottie.json` with:
 }
 ```
 
-- [ ] **Step 2: Write failing renderer tests**
+- [x] **Step 2: Write failing renderer tests**
 
 Create `tests/renderer.test.ts` with:
 
@@ -925,7 +925,7 @@ describe("renderReadmeAssets", () => {
 });
 ```
 
-- [ ] **Step 3: Run tests to verify failure**
+- [x] **Step 3: Run tests to verify failure**
 
 Run:
 
@@ -935,7 +935,7 @@ npm test -- tests/renderer.test.ts
 
 Expected: FAIL because `renderer.ts` does not exist.
 
-- [ ] **Step 4: Implement renderer**
+- [x] **Step 4: Implement renderer**
 
 Create `src/renderer.ts` with:
 
@@ -1041,7 +1041,7 @@ export async function renderReadmeAssets(
 }
 ```
 
-- [ ] **Step 5: Export renderer**
+- [x] **Step 5: Export renderer**
 
 Replace `src/index.ts` with:
 
@@ -1055,7 +1055,7 @@ export * from "./readme-patcher.js";
 export * from "./renderer.js";
 ```
 
-- [ ] **Step 6: Run renderer tests**
+- [x] **Step 6: Run renderer tests**
 
 Run:
 
@@ -1066,7 +1066,7 @@ npm run typecheck
 
 Expected: PASS. If TypeScript reports missing declarations for `gif-encoder`, create `src/gif-encoder.d.ts` with `declare module "gif-encoder";`, rerun the same command, and include that file in the commit.
 
-- [ ] **Step 7: Commit renderer**
+- [x] **Step 7: Commit renderer**
 
 Run:
 
