@@ -292,13 +292,13 @@ git commit -m "asset: render README Alchemy showcase"
 - Modify: `.github/readme/hero.json` if visual review requires another Lottie export.
 - Modify: `docs/superpowers/plans/2026-05-23-readme-alchemy-showcase.md`
 
-- [ ] **Step 1: Preview the GIF locally**
+- [x] **Step 1: Preview the GIF locally**
 
 Open `.github/readme/hero.gif` in the browser or image preview.
 
 Expected: the animation clearly reads as README Alchemy, not a generic loading graphic.
 
-- [ ] **Step 2: Review against acceptance criteria**
+- [x] **Step 2: Review against acceptance criteria**
 
 Check each item:
 
@@ -313,7 +313,7 @@ No flashing, clutter, mascots, or tiny text.
 
 Expected: all items pass.
 
-- [ ] **Step 3: Check npm package contents**
+- [x] **Step 3: Check npm package contents**
 
 Run:
 
@@ -331,7 +331,7 @@ dist/cli.js
 README.md
 ```
 
-- [ ] **Step 4: Run final verification**
+- [x] **Step 4: Run final verification**
 
 Run:
 
@@ -344,7 +344,7 @@ npm run build
 
 Expected: tests, typecheck, and build pass. `git status --short` shows only the plan checklist file if Task 4 checkboxes were updated after the previous commit.
 
-- [ ] **Step 5: Commit final checklist if needed**
+- [x] **Step 5: Commit final checklist if needed**
 
 If `docs/superpowers/plans/2026-05-23-readme-alchemy-showcase.md` is modified after the asset commits, run:
 
@@ -355,7 +355,7 @@ git commit -m "docs: complete README Alchemy showcase plan"
 
 If the working tree is clean, skip this step.
 
-- [ ] **Step 6: Push to GitHub**
+- [x] **Step 6: Push to GitHub**
 
 Run:
 
