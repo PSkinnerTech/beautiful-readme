@@ -212,7 +212,7 @@ git commit -m "asset: add README Alchemy Lottie source"
 - Modify: `README.md`
 - Modify: `docs/superpowers/plans/2026-05-23-readme-alchemy-showcase.md`
 
-- [ ] **Step 1: Render final README assets**
+- [x] **Step 1: Render final README assets**
 
 Run:
 
@@ -228,7 +228,7 @@ Wrote /Users/SuperBuilder/Downloads/Beautiful-README/.github/readme/poster.png
 Updated /Users/SuperBuilder/Downloads/Beautiful-README/README.md
 ```
 
-- [ ] **Step 2: Verify output dimensions**
+- [x] **Step 2: Verify output dimensions**
 
 Run:
 
@@ -243,7 +243,7 @@ Expected output includes:
 .github/readme/poster.png: PNG image data, 1200 x 630
 ```
 
-- [ ] **Step 3: Verify README embed remains stable**
+- [x] **Step 3: Verify README embed remains stable**
 
 Run:
 
@@ -263,7 +263,7 @@ Expected output includes:
 <!-- beautiful-readme:end -->
 ```
 
-- [ ] **Step 4: Run project verification**
+- [x] **Step 4: Run project verification**
 
 Run:
 
@@ -275,7 +275,7 @@ npm run build
 
 Expected: all commands pass.
 
-- [ ] **Step 5: Commit finalized assets**
+- [x] **Step 5: Commit finalized assets**
 
 Run:
 
