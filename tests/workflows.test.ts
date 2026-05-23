@@ -81,6 +81,26 @@ describe("finalizeProject", () => {
     expect(await readFile(join(cwd, "README.md"), "utf8")).toBe(before);
   });
 
+  it("does not render assets when README markers are malformed", async () => {
+    const cwd = await makeProject();
+    const source = join(cwd, ".github/readme/hero.json");
+    await import("node:fs/promises").then(({ mkdir }) =>
+      mkdir(join(cwd, ".github/readme"), { recursive: true })
+    );
+    await copyFile(new URL("sample-lottie.json", fixturesDir), source);
+    await writeFile(
+      join(cwd, "README.md"),
+      "# Beautiful README\n\n<!-- beautiful-readme:start -->\nBody"
+    );
+
+    await expect(finalizeProject({ cwd, sourcePath: source })).rejects.toThrow(
+      "Existing README markers are malformed"
+    );
+
+    await expect(readFile(join(cwd, ".github/readme/hero.gif"))).rejects.toThrow();
+    await expect(readFile(join(cwd, ".github/readme/poster.png"))).rejects.toThrow();
+  });
+
   it("renders assets and patches README after successful render", async () => {
     const cwd = await makeProject();
     const source = join(cwd, ".github/readme/hero.json");

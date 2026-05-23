@@ -1,4 +1,4 @@
-import { mkdtemp, readFile } from "node:fs/promises";
+import { mkdtemp, readFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { beforeEach, describe, expect, it } from "vitest";
@@ -15,9 +15,7 @@ describe("readReadmeContext", () => {
 
   it("extracts title and summary from README.md", async () => {
     const source = await readFile(new URL("basic-readme.md", fixturesDir), "utf8");
-    await import("node:fs/promises").then(({ writeFile }) =>
-      writeFile(join(cwd, "README.md"), source)
-    );
+    await writeFile(join(cwd, "README.md"), source);
 
     const context = await readReadmeContext({ cwd });
 
@@ -30,9 +28,7 @@ describe("readReadmeContext", () => {
 
   it("uses the directory name when README has no heading", async () => {
     const source = await readFile(new URL("no-title-readme.md", fixturesDir), "utf8");
-    await import("node:fs/promises").then(({ writeFile }) =>
-      writeFile(join(cwd, "README.md"), source)
-    );
+    await writeFile(join(cwd, "README.md"), source);
 
     const context = await readReadmeContext({ cwd });
 
@@ -42,5 +38,28 @@ describe("readReadmeContext", () => {
 
   it("throws a clear error when README.md is missing", async () => {
     await expect(readReadmeContext({ cwd })).rejects.toThrow("README.md was not found");
+  });
+
+  it("ignores an existing generated hero block when extracting the summary", async () => {
+    await writeFile(
+      join(cwd, "README.md"),
+      [
+        "# Beautiful README",
+        "",
+        "<!-- beautiful-readme:start -->",
+        '<p align="center">',
+        '  <img src=".github/readme/hero.gif" alt="Animated project overview" width="100%" />',
+        "</p>",
+        "<!-- beautiful-readme:end -->",
+        "",
+        "Create high-quality animated hero assets for GitHub README files."
+      ].join("\n")
+    );
+
+    const context = await readReadmeContext({ cwd });
+
+    expect(context.summary).toBe(
+      "Create high-quality animated hero assets for GitHub README files."
+    );
   });
 });

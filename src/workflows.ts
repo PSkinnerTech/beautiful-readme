@@ -86,6 +86,8 @@ export async function finalizeProject(
   const gifPath = join(cwd, defaultGifPath);
   const posterPath = join(cwd, defaultPosterPath);
   const readme = await readReadmeContext({ cwd });
+  const currentReadme = await readFile(readme.path, "utf8");
+  const patchedReadme = patchReadmeContent(currentReadme, defaultGifPath);
 
   await renderReadmeAssets({
     sourcePath,
@@ -96,8 +98,6 @@ export async function finalizeProject(
     durationSeconds: defaultDurationSeconds
   });
 
-  const currentReadme = await readFile(readme.path, "utf8");
-  const patchedReadme = patchReadmeContent(currentReadme, defaultGifPath);
   await writeFile(readme.path, `${patchedReadme}\n`);
 
   return {
