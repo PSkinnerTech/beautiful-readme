@@ -58,6 +58,8 @@ describe("createProject", () => {
     });
 
     expect(result.nextStep).toBe("lottie_creator_mcp");
+    expect(isAbsolute(result.projectRoot)).toBe(true);
+    expect(result.projectRoot).toBe(cwd);
     expect(result.briefPath).toBe(".github/readme/brief.json");
     expect(result.promptPath).toBe(".github/readme/lottie-creator-prompt.md");
     expect(result.expectedExportPath).toBe(".github/readme/hero.json");

@@ -29,6 +29,7 @@ export interface BriefProjectResult {
 
 export interface AgentHandoffPayload {
   nextStep: "lottie_creator_mcp";
+  projectRoot: string;
   briefPath: string;
   promptPath: string;
   expectedExportPath: string;
@@ -70,6 +71,7 @@ export async function createProject(options: BriefProjectOptions): Promise<Agent
 
   return {
     nextStep: "lottie_creator_mcp",
+    projectRoot: cwd,
     briefPath,
     promptPath,
     expectedExportPath: defaultSourcePath
