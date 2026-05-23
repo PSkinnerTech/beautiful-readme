@@ -1408,7 +1408,7 @@ git commit -m "feat: add CLI workflows"
 **Files:**
 - Create: `README.md`
 
-- [ ] **Step 1: Create repository README**
+- [x] **Step 1: Create repository README**
 
 Create `README.md` with:
 
@@ -1451,7 +1451,7 @@ The CLI writes generated README assets under `.github/readme/`:
 ```
 ````
 
-- [ ] **Step 2: Build the CLI**
+- [x] **Step 2: Build the CLI**
 
 Run:
 
@@ -1461,7 +1461,7 @@ npm run build
 
 Expected: PASS and `dist/cli.js` exists.
 
-- [ ] **Step 3: Run CLI brief command**
+- [x] **Step 3: Run CLI brief command**
 
 Run:
 
@@ -1477,7 +1477,7 @@ Wrote /Users/SuperBuilder/Downloads/Beautiful-README/.github/readme/lottie-creat
 beautiful-readme finalize .github/readme/hero.json
 ```
 
-- [ ] **Step 4: Run CLI create command**
+- [x] **Step 4: Run CLI create command**
 
 Run:
 
@@ -1490,13 +1490,14 @@ Expected output includes:
 ```json
 {
   "nextStep": "lottie_creator_mcp",
+  "projectRoot": "/Users/SuperBuilder/Downloads/Beautiful-README",
   "briefPath": ".github/readme/brief.json",
   "promptPath": ".github/readme/lottie-creator-prompt.md",
   "expectedExportPath": ".github/readme/hero.json"
 }
 ```
 
-- [ ] **Step 5: Verify finalize manually using fixture**
+- [x] **Step 5: Verify finalize manually using fixture**
 
 Run:
 
@@ -1523,7 +1524,7 @@ Expected files exist:
 .github/readme/poster.png
 ```
 
-- [ ] **Step 6: Run full verification**
+- [x] **Step 6: Run full verification**
 
 Run:
 
@@ -1535,12 +1536,12 @@ npm run build
 
 Expected: PASS.
 
-- [ ] **Step 7: Commit README and generated demo assets**
+- [x] **Step 7: Commit README and generated demo assets**
 
 Commit the generated `.github/readme/hero.gif`, `.github/readme/poster.png`, `.github/readme/hero.json`, `.github/readme/brief.json`, and `.github/readme/lottie-creator-prompt.md` as this repository's own demo:
 
 ```bash
-git add README.md .github/readme
+git add README.md .github/readme docs/superpowers/plans/2026-05-22-beautiful-readme.md
 git commit -m "docs: document Beautiful README CLI"
 ```
 

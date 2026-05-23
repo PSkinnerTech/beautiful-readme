@@ -1,0 +1,32 @@
+{
+  "readme": {
+    "title": "Beautiful README",
+    "summary": "Create high-quality animated hero assets for GitHub README files with a simple CLI and Lottie Creator MCP.",
+    "audience": "GitHub visitors and project maintainers"
+  },
+  "designPrompt": "sleek dark-mode animation with terminal energy",
+  "animation": {
+    "width": 1200,
+    "height": 630,
+    "durationSeconds": 5,
+    "loop": "seamless",
+    "style": "polished developer-tool hero",
+    "beats": [
+      "README context is scanned",
+      "design prompt becomes a motion plan",
+      "animated hero asset is generated",
+      "README preview resolves"
+    ]
+  },
+  "constraints": {
+    "readableAtSmallSize": true,
+    "avoidTinyText": true,
+    "avoidFlashing": true,
+    "githubReadmeSafe": true
+  },
+  "outputs": {
+    "source": ".github/readme/hero.json",
+    "gif": ".github/readme/hero.gif",
+    "poster": ".github/readme/poster.png"
+  }
+}
