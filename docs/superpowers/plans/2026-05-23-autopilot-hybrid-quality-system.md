@@ -1753,7 +1753,7 @@ git commit -m "feat: integrate autopilot README generation"
 - Modify: `README.md`
 - Modify: `docs/superpowers/plans/2026-05-23-autopilot-hybrid-quality-system.md`
 
-- [ ] **Step 1: Update README command examples**
+- [x] **Step 1: Update README command examples**
 
 In `README.md`, update the command section so the main command is:
 
@@ -1775,7 +1775,7 @@ Add one short paragraph:
 `create` defaults to the deterministic recipe route, writes `.github/readme/quality-report.json` and `.github/readme/contact-sheet.png`, and patches `README.md` only after hard quality gates pass. Use `--route creator` when you want a browser-based Lottie Creator MCP handoff instead of the autopilot renderer.
 ```
 
-- [ ] **Step 2: Run all tests**
+- [x] **Step 2: Run all tests**
 
 Run:
 
@@ -1783,9 +1783,9 @@ Run:
 npm test
 ```
 
-Expected: PASS.
+Result: PASS, 11 test files and 57 tests.
 
-- [ ] **Step 3: Run typecheck**
+- [x] **Step 3: Run typecheck**
 
 Run:
 
@@ -1793,9 +1793,9 @@ Run:
 npm run typecheck
 ```
 
-Expected: PASS.
+Result: PASS.
 
-- [ ] **Step 4: Run build**
+- [x] **Step 4: Run build**
 
 Run:
 
@@ -1803,9 +1803,9 @@ Run:
 npm run build
 ```
 
-Expected: PASS.
+Result: PASS.
 
-- [ ] **Step 5: Run package dry run**
+- [x] **Step 5: Run package dry run**
 
 Run:
 
@@ -1813,9 +1813,9 @@ Run:
 npm pack --dry-run
 ```
 
-Expected: PASS and the package file list includes `dist`, `README.md`, and `.github/readme` assets.
+Result: PASS. The package dry run listed `dist`, `README.md`, `.github/readme/brief.json`, `.github/readme/hero.gif`, `.github/readme/hero.json`, `.github/readme/lottie-creator-prompt.md`, and `.github/readme/poster.png`.
 
-- [ ] **Step 6: Smoke-test the autopilot CLI in a temporary project**
+- [x] **Step 6: Smoke-test the autopilot CLI in a temporary project**
 
 Run:
 
@@ -1845,7 +1845,17 @@ rg "beautiful-readme:start" "$tmpdir/README.md"
 
 Expected: all commands exit 0.
 
-- [ ] **Step 7: Commit Task 7**
+Result: PASS. The smoke test printed `Route: recipe`, wrote `hero.json`, `hero.gif`, `poster.png`, `quality-report.json`, and `contact-sheet.png`, updated the temporary `README.md`, and `rg "beautiful-readme:start"` found the generated README block.
+
+Additional creator-route smoke:
+
+```bash
+node /Users/SuperBuilder/Downloads/Beautiful-README/dist/cli.js create --prompt "bespoke vector animation" --route creator
+```
+
+Result: PASS. The output JSON included `"mode": "handoff"` and `"nextStep": "lottie_creator_mcp"`.
+
+- [x] **Step 7: Commit Task 7**
 
 Run:
 
@@ -1856,13 +1866,13 @@ git commit -m "docs: document autopilot README generation"
 
 ## Final Review Checklist
 
-- [ ] `git status --short` shows only intentional changes before each commit.
-- [ ] `npm test` passes.
-- [ ] `npm run typecheck` passes.
-- [ ] `npm run build` passes.
-- [ ] `npm pack --dry-run` passes.
-- [ ] The smoke-test README contains the generated hero block.
-- [ ] `.github/readme/quality-report.json` is written for autopilot create.
-- [ ] `.github/readme/contact-sheet.png` is written for autopilot create.
-- [ ] `beautiful-readme create --route creator --prompt "..."` still returns an MCP handoff payload.
-- [ ] No untracked `.superpowers/` files are added to commits.
+- [x] `git status --short` shows only intentional changes before each commit.
+- [x] `npm test` passes.
+- [x] `npm run typecheck` passes.
+- [x] `npm run build` passes.
+- [x] `npm pack --dry-run` passes.
+- [x] The smoke-test README contains the generated hero block.
+- [x] `.github/readme/quality-report.json` is written for autopilot create.
+- [x] `.github/readme/contact-sheet.png` is written for autopilot create.
+- [x] `beautiful-readme create --route creator --prompt "..."` still returns an MCP handoff payload.
+- [x] No untracked `.superpowers/` files are added to commits.
