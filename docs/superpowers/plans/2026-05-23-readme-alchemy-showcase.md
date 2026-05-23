@@ -137,7 +137,7 @@ git commit -m "docs: prepare README Alchemy motion brief"
 - Modify: `.github/readme/hero.json`
 - Modify: `docs/superpowers/plans/2026-05-23-readme-alchemy-showcase.md`
 
-- [ ] **Step 1: Open Lottie Creator with MCP enabled**
+- [x] **Step 1: Open Lottie Creator with MCP enabled**
 
 Open Lottie Creator in a browser session and confirm the Lottie Creator MCP server is connected. The expected MCP server command is:
 
@@ -149,13 +149,13 @@ args = ["-y", "@lottiefiles/creator-mcp@latest"]
 
 Expected: the MCP-capable assistant can control the open Lottie Creator document.
 
-- [ ] **Step 2: Send the authoring prompt**
+- [x] **Step 2: Send the authoring prompt**
 
 Send the full contents of `.github/readme/lottie-creator-prompt.md` to Lottie Creator MCP.
 
 Expected: Lottie Creator creates a 1200x630 animation matching README Alchemy.
 
-- [ ] **Step 3: Inspect the animation in Lottie Creator**
+- [x] **Step 3: Inspect the animation in Lottie Creator**
 
 Verify the animation has these visible elements:
 
@@ -169,7 +169,7 @@ GitHub README preview with generated hero at the top
 
 Expected: the animation is premium, readable, and not cluttered.
 
-- [ ] **Step 4: Export Lottie JSON**
+- [x] **Step 4: Export Lottie JSON**
 
 Export the animation from Lottie Creator to:
 
@@ -179,7 +179,7 @@ Export the animation from Lottie Creator to:
 
 Expected: `.github/readme/hero.json` exists and is valid Lottie JSON.
 
-- [ ] **Step 5: Validate exported source file**
+- [x] **Step 5: Validate exported source file**
 
 Run:
 
@@ -195,7 +195,7 @@ valid 1200 630
 
 If the width or height is not `1200 630`, reopen the export in Lottie Creator and correct the canvas size before continuing.
 
-- [ ] **Step 6: Commit the Lottie source**
+- [x] **Step 6: Commit the Lottie source**
 
 Run:
 
