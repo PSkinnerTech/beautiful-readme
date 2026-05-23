@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-import { Command } from "commander";
+import { Command, Option } from "commander";
 import { briefProject, createProject, finalizeProject } from "./workflows.js";
+import type { RequestedGenerationRoute } from "./types.js";
 
 const program = new Command();
 
@@ -26,12 +27,44 @@ program
 
 program
   .command("create")
-  .description("Create a brief and emit the Codex agent handoff payload.")
+  .description("Create README-safe animation assets with the autopilot route.")
   .requiredOption("--prompt <prompt>", "design prompt for the README animation")
-  .action(async (options: { prompt: string }) => {
-    const result = await createProject({ cwd: process.cwd(), designPrompt: options.prompt });
-    console.log(JSON.stringify(result, null, 2));
-  });
+  .addOption(
+    new Option("--route <route>", "generation route: auto, recipe, creator, or ai-video")
+      .choices(["auto", "recipe", "creator", "ai-video"])
+      .default("auto")
+  )
+  .option("--review", "write review artifacts without changing the route behavior")
+  .option("--force", "patch README even when hard quality gates fail")
+  .action(
+    async (options: {
+      prompt: string;
+      route: RequestedGenerationRoute;
+      review?: boolean;
+      force?: boolean;
+    }) => {
+      const result = await createProject({
+        cwd: process.cwd(),
+        designPrompt: options.prompt,
+        route: options.route,
+        review: options.review,
+        force: options.force
+      });
+
+      if (result.mode === "handoff") {
+        console.log(JSON.stringify(result, null, 2));
+        return;
+      }
+
+      console.log(`Route: ${result.route.resolvedRoute}`);
+      console.log(`Wrote ${result.sourcePath}`);
+      console.log(`Wrote ${result.gifPath}`);
+      console.log(`Wrote ${result.posterPath}`);
+      console.log(`Wrote ${result.qualityReportPath}`);
+      console.log(`Wrote ${result.contactSheetPath}`);
+      console.log(`Updated ${result.readmePath}`);
+    }
+  );
 
 program
   .command("finalize")
@@ -41,6 +74,8 @@ program
     const result = await finalizeProject({ cwd: process.cwd(), sourcePath: source });
     console.log(`Wrote ${result.gifPath}`);
     console.log(`Wrote ${result.posterPath}`);
+    console.log(`Wrote ${result.qualityReportPath}`);
+    console.log(`Wrote ${result.contactSheetPath}`);
     console.log(`Updated ${result.readmePath}`);
   });
 

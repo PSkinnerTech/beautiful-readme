@@ -49,13 +49,51 @@ describe("briefProject", () => {
 });
 
 describe("createProject", () => {
-  it("returns an agent handoff payload", async () => {
+  it("runs the default autopilot recipe route and patches README", async () => {
     const cwd = await makeProject();
 
     const result = await createProject({
       cwd,
-      designPrompt: "sleek dark-mode animation with terminal energy"
+      designPrompt: "premium terminal craft"
     });
+
+    expect(result.mode).toBe("autopilot");
+
+    if (result.mode !== "autopilot") {
+      throw new Error("Expected autopilot result");
+    }
+
+    expect(result.route.resolvedRoute).toBe("recipe");
+    expect(result.gifPath).toBe(join(cwd, ".github/readme/hero.gif"));
+    expect(result.posterPath).toBe(join(cwd, ".github/readme/poster.png"));
+    expect(result.qualityReportPath).toBe(join(cwd, ".github/readme/quality-report.json"));
+    expect(result.contactSheetPath).toBe(join(cwd, ".github/readme/contact-sheet.png"));
+
+    const readme = await readFile(join(cwd, "README.md"), "utf8");
+    expect(readme).toContain("<!-- beautiful-readme:start -->");
+    expect(readme).toContain('<img src=".github/readme/hero.gif"');
+
+    const report = JSON.parse(
+      await readFile(join(cwd, ".github/readme/quality-report.json"), "utf8")
+    ) as { summary: { passed: boolean } };
+    expect(report.summary.passed).toBe(true);
+    await expect(readFile(join(cwd, ".github/readme/contact-sheet.png"))).resolves.toBeTruthy();
+  });
+
+  it("returns an agent handoff payload for the explicit Creator route", async () => {
+    const cwd = await makeProject();
+
+    const result = await createProject({
+      cwd,
+      designPrompt: "sleek dark-mode animation with terminal energy",
+      route: "creator"
+    });
+
+    expect(result.mode).toBe("handoff");
+
+    if (result.mode !== "handoff") {
+      throw new Error("Expected handoff result");
+    }
 
     expect(result.nextStep).toBe("lottie_creator_mcp");
     expect(isAbsolute(result.projectRoot)).toBe(true);
@@ -63,6 +101,72 @@ describe("createProject", () => {
     expect(result.briefPath).toBe(".github/readme/brief.json");
     expect(result.promptPath).toBe(".github/readme/lottie-creator-prompt.md");
     expect(result.expectedExportPath).toBe(".github/readme/hero.json");
+  });
+
+  it("rejects the explicit AI video route while no provider is configured", async () => {
+    const cwd = await makeProject();
+
+    await expect(
+      createProject({
+        cwd,
+        designPrompt: "cinematic generated README hero",
+        route: "ai-video"
+      })
+    ).rejects.toThrow(/The AI video route is not (configured|implemented yet)/);
+  });
+
+  it("rejects unknown generation routes", async () => {
+    const cwd = await makeProject();
+
+    await expect(
+      createProject({
+        cwd,
+        designPrompt: "premium terminal craft",
+        route: "creatro" as never
+      })
+    ).rejects.toThrow("Unknown generation route: creatro");
+  });
+
+  it("does not patch README when generated assets fail hard quality gates", async () => {
+    const cwd = await makeProject();
+    const before = await readFile(join(cwd, "README.md"), "utf8");
+
+    await expect(
+      createProject({
+        cwd,
+        designPrompt: "premium terminal craft",
+        maxGifBytes: 1
+      })
+    ).rejects.toThrow("The generated README animation failed hard quality gates");
+
+    expect(await readFile(join(cwd, "README.md"), "utf8")).toBe(before);
+  });
+
+  it("patches README with force when generated assets fail hard quality gates", async () => {
+    const cwd = await makeProject();
+
+    const result = await createProject({
+      cwd,
+      designPrompt: "premium terminal craft",
+      force: true,
+      maxGifBytes: 1
+    });
+
+    expect(result.mode).toBe("autopilot");
+
+    if (result.mode !== "autopilot") {
+      throw new Error("Expected autopilot result");
+    }
+
+    const readme = await readFile(join(cwd, "README.md"), "utf8");
+    expect(readme).toContain("<!-- beautiful-readme:start -->");
+    expect(readme).toContain('<img src=".github/readme/hero.gif"');
+
+    const report = JSON.parse(await readFile(result.qualityReportPath, "utf8")) as {
+      summary: { passed: boolean; hardFailures: number };
+    };
+    expect(report.summary.passed).toBe(false);
+    expect(report.summary.hardFailures).toBeGreaterThan(0);
   });
 });
 
@@ -101,7 +205,7 @@ describe("finalizeProject", () => {
     await expect(readFile(join(cwd, ".github/readme/poster.png"))).rejects.toThrow();
   });
 
-  it("renders assets and patches README after successful render", async () => {
+  it("renders assets, writes review artifacts, and patches README after successful render", async () => {
     const cwd = await makeProject();
     const source = join(cwd, ".github/readme/hero.json");
     await import("node:fs/promises").then(({ mkdir }) =>
@@ -114,7 +218,16 @@ describe("finalizeProject", () => {
 
     expect(result.gifPath).toBe(join(cwd, ".github/readme/hero.gif"));
     expect(result.posterPath).toBe(join(cwd, ".github/readme/poster.png"));
+    expect(result.qualityReportPath).toBe(join(cwd, ".github/readme/quality-report.json"));
+    expect(result.contactSheetPath).toBe(join(cwd, ".github/readme/contact-sheet.png"));
     expect(readme).toContain("<!-- beautiful-readme:start -->");
     expect(readme).toContain('<img src=".github/readme/hero.gif"');
+
+    const report = JSON.parse(
+      await readFile(join(cwd, ".github/readme/quality-report.json"), "utf8")
+    ) as { summary: { passed: boolean }; route: { resolvedRoute: string } };
+    expect(report.summary.passed).toBe(true);
+    expect(report.route.resolvedRoute).toBe("creator");
+    await expect(readFile(join(cwd, ".github/readme/contact-sheet.png"))).resolves.toBeTruthy();
   });
 });
