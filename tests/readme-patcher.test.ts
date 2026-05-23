@@ -64,4 +64,56 @@ describe("patchReadmeContent", () => {
       patchReadmeContent("# Title\n\n<!-- beautiful-readme:start -->\nBody", ".github/readme/hero.gif")
     ).toThrow("Existing README markers are malformed");
   });
+
+  it("throws when duplicate start markers exist", () => {
+    const original = [
+      "# Title",
+      "",
+      "<!-- beautiful-readme:start -->",
+      "old",
+      "<!-- beautiful-readme:start -->",
+      "older",
+      "<!-- beautiful-readme:end -->",
+      "",
+      "Body"
+    ].join("\n");
+
+    expect(() => patchReadmeContent(original, ".github/readme/hero.gif")).toThrow(
+      "Existing README markers are malformed"
+    );
+  });
+
+  it("throws when duplicate end markers exist", () => {
+    const original = [
+      "# Title",
+      "",
+      "<!-- beautiful-readme:start -->",
+      "old",
+      "<!-- beautiful-readme:end -->",
+      "older",
+      "<!-- beautiful-readme:end -->",
+      "",
+      "Body"
+    ].join("\n");
+
+    expect(() => patchReadmeContent(original, ".github/readme/hero.gif")).toThrow(
+      "Existing README markers are malformed"
+    );
+  });
+
+  it("throws when the end marker appears before the start marker", () => {
+    const original = [
+      "# Title",
+      "",
+      "<!-- beautiful-readme:end -->",
+      "old",
+      "<!-- beautiful-readme:start -->",
+      "",
+      "Body"
+    ].join("\n");
+
+    expect(() => patchReadmeContent(original, ".github/readme/hero.gif")).toThrow(
+      "Existing README markers are malformed"
+    );
+  });
 });

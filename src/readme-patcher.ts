@@ -12,10 +12,16 @@ export function buildReadmeHeroBlock(gifPath: string): string {
 
 export function patchReadmeContent(content: string, gifPath: string): string {
   const block = buildReadmeHeroBlock(gifPath);
-  const start = content.indexOf(readmeStartMarker);
-  const end = content.indexOf(readmeEndMarker);
+  const starts = [...content.matchAll(new RegExp(escapeRegExp(readmeStartMarker), "g"))].map(
+    (match) => match.index
+  );
+  const ends = [...content.matchAll(new RegExp(escapeRegExp(readmeEndMarker), "g"))].map(
+    (match) => match.index
+  );
+  const start = starts[0] ?? -1;
+  const end = ends[0] ?? -1;
 
-  if ((start === -1) !== (end === -1) || (start !== -1 && end < start)) {
+  if (starts.length !== ends.length || starts.length > 1 || ends.length > 1 || (start !== -1 && end < start)) {
     throw new Error("Existing README markers are malformed");
   }
 
@@ -35,4 +41,8 @@ export function patchReadmeContent(content: string, gifPath: string): string {
   const before = lines.slice(0, titleIndex + 1).join("\n");
   const after = lines.slice(titleIndex + 1).join("\n").trimStart();
   return `${before}\n\n${block}\n\n${after}`.trimEnd();
+}
+
+function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
